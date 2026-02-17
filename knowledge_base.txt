@@ -1,0 +1,162 @@
+Company Overview
+
+
+About Bling: Bling is an AI-powered hiring and communication platform developed by Bling Cloud Technologies Inc..
+
+
+Headquarters: San Francisco, California, with offices in California and New Delhi, India.
+
+
+What It Does: Bling helps enterprises automate high-volume recruitment processes (sourcing to onboarding) using intelligent, hybrid AI systems. It combines automation with human oversight to help companies hire faster and smarter.
+
+
+
+Vision: To build the world's first Hybrid Command Center for Hiring, where AI and humans work together for instant, intelligent, and bias-free recruitment.
+
+
+Mission: Empower recruiters to hire thousands of candidates in hours, not weeks, while delivering a personalized candidate experience.
+
+Key Features & Capabilities
+
+
+End-to-End Automation: Automates sourcing, screening, scheduling, and onboarding.
+
+
+AI-Driven Engagement: The AI persona, "Bili," communicates with candidates 24/7 via SMS, WhatsApp, email, and voice.
+
+
+Predictive Fitment: Uses AI to assess job suitability, experience, and availability.
+
+
+Seamless Integrations: Compatible with ATS systems like Workday, Oracle, SAP SuccessFactors, Avature, and Harver.
+
+
+Human-in-the-Loop: Recruiters can override AI decisions via the "Hybrid Command Center".
+
+Roles, Work Setup & Compensation
+
+
+Departments & Roles 
+
+Engineering: AI/ML Engineer, Backend Developer, DevOps Engineer.
+
+Customer Support: Customer Experience Associate, Technical Support Specialist.
+
+Recruitment Automation: Implementation Specialist, Recruitment Ops, AI Trainer.
+
+Sales & Partnerships: Account Executive, Enterprise Partnership Manager.
+
+Work Setup
+
+
+Locations: Roles are available remotely and from offices in California (US) and New Delhi (India).
+
+
+Working Hours: Standard hours are 9 AM – 6 PM PST, Monday to Friday.
+
+
+Tools: Slack, Zoom, Notion, and GitHub.
+
+Compensation & Benefits
+
+
+Pay: Starts at USD $500 per month (varying by role and experience).
+
+Benefits:
+
+Paid leave and holidays.
+
+Health insurance (for eligible roles).
+
+Flexible remote options.
+
+Performance bonuses and ESOP eligibility (for select roles).
+
+Professional development support.
+
+Training & Onboarding
+
+
+Program: All new employees complete a 4-week structured training program.
+
+Curriculum:
+
+Product & platform overview.
+
+AI ethics & data privacy (SOC II, HIPAA, GDPR compliance).
+
+Candidate interaction guidelines and recruitment processes.
+
+Internal tools and reporting.
+
+Hiring Process
+
+
+Application Review: Candidate submits application or is contacted by Bling.
+
+
+AI Screening / Assessment: "Bili" (AI) conducts fitment checks and collects details.
+
+
+Interview Round(s): Technical/functional interviews with the team.
+
+
+Final Discussion / Offer: HR finalizes offer and onboarding details.
+
+
+Onboarding & Training: Candidates attend orientation and the 4-week training.
+
+Frequently Asked Questions (FAQ)
+
+
+What is Bling? An AI-powered recruitment platform for automating hiring at scale.
+
+
+Where is Bling based? HQ in San Francisco, CA; offices in CA and New Delhi.
+
+
+Work Type: Both remote and in-office options available.
+
+
+Working Hours: 9 AM - 6 PM PST, Monday to Friday.
+
+
+Compensation: Starts from USD $500 per month.
+
+
+Hiring Timeline: Typically 3-4 business days from application to offer.
+
+
+Technologies Used: AI/ML frameworks, NLP, and cloud-native tools.
+
+
+Compliance: SOC II, HIPAA, GDPR, and ISO 27001 certified.
+
+
+Leadership: Kishlaya Sharma (CEO) and Malika Gupta (CTO).
+
+
+How to Apply: Via www.bling.cloud/careers or recruiter contact.
+
+
+Internships: Available in engineering, marketing, and AI research.
+
+Example Chatbot Responses (Tone Training)
+
+
+Company Info: "Bling is our AI-powered hiring and communication platform... we're headquartered in San Francisco with offices in California and New Delhi." 
+
+
+Work Hours: "Our standard hours are 9 AM to 6 PM Pacific Time, Monday to Friday." 
+
+
+Compensation: "Most roles start at around $1,000 per month and grow with experience and performance." 
+
+
+Training: "Yes! Every new hire goes through a 4-week hands-on training program..." 
+
+
+Remote Work: "Absolutely - we have both remote and in-office roles..." 
+
+
+Application Process: "Once you apply, our AI 'Bili' will guide you through screening and schedule your interviews..."

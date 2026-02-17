@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bling - Recruitment Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-message: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(ellipse at top left, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 480px;
+            height: 90vh;
+            max-height: 750px;
+            background: var(--bg-card);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header-avatar {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .header-info h1 {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .header-info .status {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .phase-badge {
+            margin-left: auto;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-size: 12px;
+            color: white;
+            font-weight: 500;
+        }
+
+        .reset-button {
+            margin-left: 10px;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-size: 12px;
+            color: white;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .reset-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .reset-button:active {
+            transform: scale(0.97);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            background: var(--bg-dark);
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .message.bot .message-avatar {
+            background: var(--primary);
+        }
+
+        .message.user .message-avatar {
+            background: var(--accent-green);
+        }
+
+        .message-content {
+            max-width: 75%;
+            padding: 14px 18px;
+            border-radius: 18px;
+            line-height: 1.5;
+            font-size: 14px;
+            white-space: pre-wrap;
+        }
+
+        .message.bot .message-content {
+            background: var(--bg-message);
+            color: var(--text-primary);
+            border-bottom-left-radius: 6px;
+        }
+
+        .message.user .message-content {
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 6px;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+            padding: 14px 18px;
+            background: var(--bg-message);
+            border-radius: 18px;
+            border-bottom-left-radius: 6px;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: var(--text-secondary);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+
+        .typing-dots span:nth-child(1) { animation-delay: 0s; }
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-8px); }
+        }
+
+        .chat-input-area {
+            padding: 20px 24px;
+            background: var(--bg-card);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            gap: 12px;
+        }
+
+        #messageInput {
+            flex: 1;
+            padding: 14px 20px;
+            background: var(--bg-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--text-primary);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        #messageInput:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        #messageInput::placeholder {
+            color: var(--text-secondary);
+        }
+
+        #sendButton {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        #sendButton:hover {
+            background: var(--primary-dark);
+        }
+
+        #sendButton:active {
+            transform: scale(0.95);
+        }
+
+        #sendButton:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #sendButton svg {
+            width: 22px;
+            height: 22px;
+            fill: white;
+        }
+
+        .completion-banner {
+            background: linear-gradient(135deg, var(--accent-green), #059669);
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .completion-banner span {
+            font-size: 24px;
+        }
+
+        .completion-banner p {
+            color: white;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        /* Scrollbar Styling */
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: var(--bg-message);
+            border-radius: 3px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+
+        /* Loading State */
+        .loading-screen {
+            position: absolute;
+            inset: 0;
+            background: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            border-radius: 24px;
+        }
+
+        .loading-screen.hidden {
+            display: none;
+        }
+
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 3px solid var(--bg-message);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-screen p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="loading-screen" id="loadingScreen">
+            <div class="loader"></div>
+            <p>Connecting to Bling Assistant...</p>
+        </div>
+
+        <div class="chat-header">
+            <div class="header-avatar">🤖</div>
+            <div class="header-info">
+                <h1>Bling Assistant</h1>
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Online
+                </div>
+            </div>
+            <div class="phase-badge" id="phaseBadge">Q&A</div>
+            <button class="reset-button" id="resetButton" title="Start a new chat">New chat</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <!-- Messages appear here -->
+        </div>
+
+        <div class="chat-input-area">
+            <input 
+                type="text" 
+                id="messageInput" 
+                placeholder="Type your message..." 
+                autocomplete="off"
+            >
+            <button id="sendButton">
+                <svg viewBox="0 0 24 24">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+        let userId = localStorage.getItem('blingUserId') || null;
+        let isWaitingForResponse = false;
+        let currentPhase = 'qa';
+
+        const chatMessages = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const phaseBadge = document.getElementById('phaseBadge');
+        const loadingScreen = document.getElementById('loadingScreen');
+        const resetButton = document.getElementById('resetButton');
+
+        // Update phase badge
+        function updatePhaseBadge(phase) {
+            currentPhase = phase;
+            const labels = {
+                'qa': 'Q&A',
+                'data_collection': 'Application',
+                'complete': '✓ Complete'
+            };
+            phaseBadge.textContent = labels[phase] || phase;
+            
+            if (phase === 'complete') {
+                phaseBadge.style.background = 'rgba(16, 185, 129, 0.3)';
+            } else if (phase === 'data_collection') {
+                phaseBadge.style.background = 'rgba(245, 158, 11, 0.3)';
+            }
+        }
+
+        // Add message to chat
+        function addMessage(content, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            
+            const avatarDiv = document.createElement('div');
+            avatarDiv.className = 'message-avatar';
+            avatarDiv.textContent = isUser ? '👤' : '🤖';
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = content;
+            
+            messageDiv.appendChild(avatarDiv);
+            messageDiv.appendChild(contentDiv);
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Show typing indicator
+        function showTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot';
+            typingDiv.id = 'typing-indicator';
+            
+            const avatarDiv = document.createElement('div');
+            avatarDiv.className = 'message-avatar';
+            avatarDiv.textContent = '🤖';
+            
+            const dotsDiv = document.createElement('div');
+            dotsDiv.className = 'typing-dots';
+            dotsDiv.innerHTML = '<span></span><span></span><span></span>';
+            
+            typingDiv.appendChild(avatarDiv);
+            typingDiv.appendChild(dotsDiv);
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Remove typing indicator
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typing-indicator');
+            if (indicator) indicator.remove();
+        }
+
+        // Show completion banner
+        function showCompletionBanner() {
+            const banner = document.createElement('div');
+            banner.className = 'completion-banner';
+            banner.innerHTML = '<span>🎉</span><p>Application submitted successfully!</p>';
+            chatMessages.appendChild(banner);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function resetConversation() {
+            localStorage.removeItem('blingUserId');
+            userId = null;
+            chatMessages.innerHTML = '';
+            updatePhaseBadge('qa');
+            loadingScreen.classList.remove('hidden');
+            startSession();
+        }
+
+        // Start new session
+        async function startSession() {
+            try {
+                const response = await fetch(`${API_URL}/start-session`, {
+                    method: 'POST'
+                });
+                
+                const data = await response.json();
+                userId = data.user_id;
+                localStorage.setItem('blingUserId', userId);
+                
+                // Hide loading and show greeting
+                loadingScreen.classList.add('hidden');
+                addMessage(data.greeting, false);
+                updatePhaseBadge(data.phase);
+                
+            } catch (error) {
+                console.error('Error starting session:', error);
+                loadingScreen.innerHTML = '<p style="color: #ef4444;">Failed to connect. Please refresh.</p>';
+            }
+        }
+
+        // Resume existing session
+        async function resumeSession() {
+            try {
+                const response = await fetch(`${API_URL}/session/${userId}`);
+                
+                if (!response.ok) {
+                    // Session not found, start new
+                    userId = null;
+                    localStorage.removeItem('blingUserId');
+                    await startSession();
+                    return;
+                }
+                
+                const session = await response.json();
+                updatePhaseBadge(session.phase);
+                
+                // Load conversation history
+                const historyResponse = await fetch(`${API_URL}/history/${userId}`);
+                const historyData = await historyResponse.json();
+                
+                loadingScreen.classList.add('hidden');
+                
+                // Display history
+                for (const msg of historyData.history) {
+                    addMessage(msg.content, msg.role === 'user');
+                }
+                
+                if (historyData.history.length === 0) {
+                    // No history, start fresh
+                    await startSession();
+                }
+                
+            } catch (error) {
+                console.error('Error resuming session:', error);
+                await startSession();
+            }
+        }
+
+        // Send message
+        async function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message || isWaitingForResponse) return;
+
+            addMessage(message, true);
+            messageInput.value = '';
+            
+            isWaitingForResponse = true;
+            sendButton.disabled = true;
+            messageInput.disabled = true;
+            
+            showTypingIndicator();
+
+            try {
+                const response = await fetch(`${API_URL}/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: userId,
+                        message: message
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (!userId) {
+                    userId = data.user_id;
+                    localStorage.setItem('blingUserId', userId);
+                }
+
+                removeTypingIndicator();
+                addMessage(data.response, false);
+                updatePhaseBadge(data.phase);
+
+                if (data.data_collection_complete) {
+                    showCompletionBanner();
+                }
+
+            } catch (error) {
+                removeTypingIndicator();
+                addMessage('❌ Connection error. Please try again.', false);
+                console.error('Error:', error);
+            } finally {
+                isWaitingForResponse = false;
+                sendButton.disabled = false;
+                messageInput.disabled = false;
+                messageInput.focus();
+            }
+        }
+
+        // Event listeners
+        sendButton.addEventListener('click', sendMessage);
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+        resetButton.addEventListener('click', resetConversation);
+
+        // Initialize
+        window.addEventListener('load', () => {
+            if (userId) {
+                resumeSession();
+            } else {
+                startSession();
+            }
+        });
+    </script>
+</body>
+</html>
